@@ -1,0 +1,40 @@
+[project]
+name = "hongli-dca"
+version = "0.1.0"
+description = "中证红利定投策略研究与回测"
+readme = "README.md"
+authors = [
+    { name = "Dimples_YJ", email = "dimplesyj@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "akshare>=1.20.74",
+    "duckdb>=2.0.1",
+    "pandas>=3.1.2",
+    "rich>=15.0.0",
+]
+
+[project.scripts]
+hongli-dca = "hongli_dca:main"
+hongli-guide = "hongli_dca.cli:guide_main"
+
+[build-system]
+requires = ["uv_build>=0.12.8,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
